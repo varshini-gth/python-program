@@ -1,0 +1,33 @@
+n = int(input("Enter the number of students: "))
+records_list = []
+
+for i in range(n):
+    print(f"\nEnter details for Student {i + 1}:")
+    roll_no = int(input("Roll Number: "))
+    name = input("Name: ")
+    marks = float(input("Marks: "))
+   
+    student_tuple = (roll_no, name, marks)
+    records_list.append(student_tuple)
+
+students = tuple(records_list)
+
+print("\n--- Student Records ---")
+print(f"{'Roll No':<10} {'Name':<15} {'Marks':<10}")
+print("-" * 35)
+
+total_marks = 0
+topper = students[0]
+
+for roll, name, marks in students:
+    print(f"{roll:<10} {name:<15} {marks:<10}")
+    total_marks += marks
+   
+    if marks > topper[2]:
+        topper = (roll, name, marks)
+
+average_marks = total_marks / len(students)
+print("-" * 35)
+print(f"Class Average: {average_marks:.2f}")
+print(f"Top Scorer: {topper[1]} (Roll No: {topper[0]}) with {topper[2]} marks")
+
